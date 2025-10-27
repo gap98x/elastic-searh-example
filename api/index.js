@@ -319,6 +319,8 @@ app.get('/api/search', async (req, res) => {
       highlights: hit.highlight,
     }));
 
+    console.log(`Búsqueda realizada: ${q || 'sin query'} - ${results.length} resultados encontrados`);
+
     res.json({
       total: response.hits.total.value,
       page: parseInt(page),
